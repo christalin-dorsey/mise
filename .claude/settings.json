@@ -1,0 +1,15 @@
+{
+  "attribution": false,
+  "additionalMarketplaces": {
+    "addy-agent-skills": {
+      "source": {
+        "source": "git",
+        "url": "https://github.com/addyosmani/agent-skills.git"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "agent-skills@addy-agent-skills": true,
+    "expo@claude-plugins-official": true
+  }
+}

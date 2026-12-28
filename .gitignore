@@ -1,0 +1,44 @@
+# Dependencies
+node_modules/
+
+# Environment Variables
+.env
+.env*.local
+
+# Signing Keys and Certificates
+*.jks
+*.key
+*.mobileprovision
+*.p8
+*.p12
+*.pem
+
+# Expo and Metro
+.expo/
+.metro-health-check*
+expo-env.d.ts
+
+# Builds
+dist/
+web-build/
+
+# Generated Native Projects
+/android
+/ios
+.kotlin/
+*.orig.*
+
+# TypeScript
+*.tsbuildinfo
+
+# Test Coverage
+coverage/
+
+# Debug Logs
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+
+# Editors and Operating Systems
+.vscode/
+.DS_Store
