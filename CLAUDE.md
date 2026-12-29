@@ -47,6 +47,7 @@ Once those checks pass, have the `agent-skills:code-reviewer` subagent review al
 ## Code Quality
 
 - **Types:** Avoid `any`, `@ts-ignore`, and comments that disable lint rules.
+- **Naming:** Keep original names when destructuring. Only rename a property when its name conflicts with another one in scope.
 - **Structure:** Keep calculations in plain functions outside of components so they're easy to test.
 - **Tests:** Test screens and components the way someone would use them. When the logic is complex, test how it works internally too, including edge cases.
 - **Accessibility:** Make sure every screen can be used with a screen reader, with a clear label on each button, input, and other control.

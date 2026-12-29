@@ -1,9 +1,30 @@
 import { StyleSheet, Text, View } from 'react-native';
 
+import {
+  AppearanceProvider,
+  useAppearance,
+} from './src/context/AppearanceContext';
+
 export default function App() {
   return (
-    <View style={styleSheet.container}>
-      <Text>Hello, World!</Text>
+    <AppearanceProvider>
+      <Home />
+    </AppearanceProvider>
+  );
+}
+
+function Home() {
+  const { appearanceColors } = useAppearance();
+
+  return (
+    <View
+      testID="home-screen"
+      style={[
+        styleSheet.container,
+        { backgroundColor: appearanceColors.background },
+      ]}
+    >
+      <Text style={{ color: appearanceColors.foreground }}>Hello, World!</Text>
     </View>
   );
 }
