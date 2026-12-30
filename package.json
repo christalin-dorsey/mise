@@ -3,8 +3,13 @@
   "version": "1.0.0",
   "main": "index.ts",
   "dependencies": {
+    "@expo-google-fonts/hanken-grotesk": "^0.4.3",
+    "@expo-google-fonts/ysabeau-office": "^0.4.2",
     "expo": "~58.1.5",
+    "expo-font": "~58.0.12",
+    "expo-splash-screen": "~58.0.16",
     "expo-status-bar": "~58.0.6",
+    "expo-system-ui": "~58.0.7",
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "react-native": "0.88.2"
