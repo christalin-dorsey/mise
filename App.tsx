@@ -1,9 +1,10 @@
 import { useFonts } from 'expo-font';
 import { hide, preventAutoHideAsync } from 'expo-splash-screen';
 import { useEffect } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
-import { fontFamily, fontSources } from './src/constants/fonts';
+import { Text } from './src/components/Text';
+import { fontSources } from './src/constants/fonts';
 import {
   AppearanceProvider,
   useAppearance,
@@ -46,9 +47,7 @@ function Home() {
         { backgroundColor: appearanceColors.background },
       ]}
     >
-      <Text style={[styleSheet.text, { color: appearanceColors.foreground }]}>
-        Hello, World!
-      </Text>
+      <Text>Hello, World!</Text>
     </View>
   );
 }
@@ -58,8 +57,5 @@ const styleSheet = StyleSheet.create({
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-  },
-  text: {
-    fontFamily: fontFamily.body,
   },
 });
