@@ -6,8 +6,7 @@ import Utensils from 'lucide-react-native/icons/utensils';
 import { StyleSheet } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { LogEntry } from '@/components/features/Navigation/LogEntry';
-import { NavigationItem } from '@/components/features/Navigation/NavigationItem';
+import { LogEntry, NavigationItem } from '@/components/features/Navigation';
 import { AppearanceColors, useAppearance } from '@/context/AppearanceContext';
 
 // Some phones don't have a bottom inset, so the tab bar would touch the edge

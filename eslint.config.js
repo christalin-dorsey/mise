@@ -9,4 +9,28 @@ module.exports = defineConfig([
   {
     ignores: ['dist/*'],
   },
+  {
+    rules: {
+      // Folders can only be imported through their index.ts
+      'no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            {
+              group: [
+                '..',
+                '../*',
+                '@/screens/*/*',
+                '@/components/features/*/*',
+                '@/components/ui/*/*',
+                './*/*',
+              ],
+              message:
+                "Use an absolute path to the folder's index file instead of its internal files.",
+            },
+          ],
+        },
+      ],
+    },
+  },
 ]);

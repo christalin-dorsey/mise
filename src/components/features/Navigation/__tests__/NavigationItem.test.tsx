@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/react-native';
 import House from 'lucide-react-native/icons/house';
 import { StyleSheet } from 'react-native';
 
-import { NavigationItem } from '@/components/features/Navigation/NavigationItem';
+import { NavigationItem } from '@/components/features/Navigation';
 import { AppearanceProvider } from '@/context/AppearanceContext';
 
 describe('NavigationItem', () => {
