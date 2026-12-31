@@ -50,7 +50,7 @@ afterEach(() => {
 });
 
 function expectScreenToUse(colors: typeof lightColors) {
-  expect(screen.getByText('Home')).toHaveStyle({
+  expect(screen.getByRole('header', { name: 'Home' })).toHaveStyle({
     color: colors.foreground,
   });
   expect(screen.getByTestId('home-screen')).toHaveStyle({
@@ -76,11 +76,11 @@ describe('App', () => {
 
     expect(callsBeforeRender).toBe(1);
     expect(hide).not.toHaveBeenCalled();
-    expect(screen.queryByText('Home')).toBeNull();
+    expect(screen.queryByRole('header', { name: 'Home' })).toBeNull();
 
     await fonts.setValue([true, null]);
 
-    expect(screen.getByText('Home')).toHaveStyle({
+    expect(screen.getByRole('header', { name: 'Home' })).toHaveStyle({
       fontFamily: 'HankenGrotesk_400Regular',
     });
     expect(hide).toHaveBeenCalledTimes(1);
@@ -90,7 +90,7 @@ describe('App', () => {
     mockUseFonts.mockReturnValue([false, new Error('The font is missing.')]);
     await renderRouter('./src/app');
 
-    expect(screen.getByText('Home')).toBeOnTheScreen();
+    expect(screen.getByRole('header', { name: 'Home' })).toBeOnTheScreen();
     expect(hide).toHaveBeenCalledTimes(1);
   });
 });

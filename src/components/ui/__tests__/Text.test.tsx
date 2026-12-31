@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react-native';
 import { useColorScheme } from 'react-native';
 
-import { Text } from '@/components/Text';
+import { Text } from '@/components/ui/Text';
 import { fontFamily } from '@/constants/fonts';
 import {
   AppearanceProvider,
