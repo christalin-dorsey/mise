@@ -14,7 +14,7 @@ export function Home() {
         { backgroundColor: appearanceColors.background },
       ]}
     >
-      <Text>Hello, World!</Text>
+      <Text accessibilityRole="header">Home</Text>
     </View>
   );
 }
