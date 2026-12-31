@@ -2,6 +2,7 @@
   "expo": {
     "name": "Mise",
     "slug": "mise",
+    "scheme": "mise",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -20,6 +21,7 @@
     },
     "plugins": [
       "expo-font",
+      "expo-router",
       [
         "expo-splash-screen",
         {

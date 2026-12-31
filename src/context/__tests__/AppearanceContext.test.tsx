@@ -7,7 +7,7 @@ import {
   darkColors,
   lightColors,
   useAppearance,
-} from '../AppearanceContext';
+} from '@/context/AppearanceContext';
 
 jest.mock('expo-status-bar', () => ({ StatusBar: jest.fn(() => null) }));
 
