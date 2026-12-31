@@ -10,6 +10,9 @@ import { LogEntry } from '@/components/features/Navigation/LogEntry';
 import { NavigationItem } from '@/components/features/Navigation/NavigationItem';
 import { AppearanceColors, useAppearance } from '@/context/AppearanceContext';
 
+// Some phones don't have a bottom inset, so the tab bar would touch the edge
+const minInset = 8;
+
 export default function TabsLayout() {
   const { appearanceColors } = useAppearance();
   const { bottom } = useSafeAreaInsets();
@@ -21,8 +24,10 @@ export default function TabsLayout() {
       <TabSlot />
       <TabList
         accessibilityRole="tablist"
-        pointerEvents="box-none"
-        style={[styleSheet.tabList, { paddingBottom: bottom }]}
+        style={[
+          styleSheet.tabList,
+          { paddingBottom: Math.max(bottom, minInset) },
+        ]}
       >
         <TabTrigger name="home" href="/home" asChild>
           <NavigationItem label="Home" icon={House} />

@@ -9,7 +9,7 @@ export function Diary() {
   const styleSheet = createStyles(appearanceColors);
 
   return (
-    <View testID="diary-screen" style={styleSheet.container}>
+    <View style={styleSheet.container}>
       <Text accessibilityRole="header">Diary</Text>
     </View>
   );

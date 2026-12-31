@@ -9,7 +9,7 @@ export function Meals() {
   const styleSheet = createStyles(appearanceColors);
 
   return (
-    <View testID="meals-screen" style={styleSheet.container}>
+    <View style={styleSheet.container}>
       <Text accessibilityRole="header">Meals</Text>
     </View>
   );

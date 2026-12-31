@@ -9,7 +9,7 @@ export function Profile() {
   const styleSheet = createStyles(appearanceColors);
 
   return (
-    <View testID="profile-screen" style={styleSheet.container}>
+    <View style={styleSheet.container}>
       <Text accessibilityRole="header">Profile</Text>
     </View>
   );

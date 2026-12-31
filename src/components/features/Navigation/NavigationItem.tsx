@@ -33,7 +33,7 @@ export function NavigationItem({
       accessibilityState={{ selected: isFocused }}
       style={styleSheet.tabContainer}
     >
-      <Icon testID="navigation-icon" color={tabColor} size={23} />
+      <Icon color={tabColor} size={23} />
       <Text style={[styleSheet.tabLabel, { color: tabColor }]}>{label}</Text>
     </Pressable>
   );
@@ -42,6 +42,7 @@ export function NavigationItem({
 const styleSheet = StyleSheet.create({
   tabContainer: {
     flex: 1,
+    minHeight: 48,
     alignItems: 'center',
     justifyContent: 'center',
     gap: 4,

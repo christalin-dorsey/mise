@@ -14,12 +14,8 @@ export function LogEntry() {
       accessibilityRole="button"
       style={styleSheet.tabContainer}
     >
-      <View testID="icon-background" style={styleSheet.buttonBackground}>
-        <Plus
-          testID="entry-icon"
-          color={appearanceColors.primaryForeground}
-          size={26}
-        />
+      <View style={styleSheet.buttonBackground}>
+        <Plus color={appearanceColors.primaryForeground} size={26} />
       </View>
     </Pressable>
   );
@@ -39,6 +35,5 @@ const createStyles = (appearanceColors: AppearanceColors) =>
       flex: 1,
       alignItems: 'center',
       justifyContent: 'center',
-      gap: 4,
     },
   });
