@@ -46,17 +46,35 @@ Once those checks pass, have the `agent-skills:code-reviewer` subagent review al
 
 ## Code Quality
 
+### Writing Code
+
+- **Simplicity:** Build only what the current task needs.
+- **Imports:** Use `@/` for files in `src`, unless the file is a sibling. Import each icon from its own path, such as `lucide-react-native/icons/house`.
 - **Types:** Avoid `any`, `@ts-ignore`, and comments that disable lint rules.
 - **Naming:** Keep original names when destructuring. Only rename a property when its name conflicts with another one in scope.
-- **Structure:** Keep calculations in plain functions outside of components so they're easy to test.
-- **Tests:** Test screens and components the way someone would use them. When the logic is complex, test how it works internally too, including edge cases.
+
+### Organizing Files
+
+- **Routes:** Only put routes and layouts in `src/app`, since Expo Router turns every file there into a route.
+- **Screens:** Keep screens in `src/screens`, and have each route import its screen from there.
+- **Calculations:** Keep calculations in plain functions outside of components so they're easy to test.
+
+### Testing and Accessibility
+
 - **Accessibility:** Make sure every screen can be used with a screen reader, with a clear label on each button, input, and other control.
-- **Simplicity:** Build only what the current task needs.
+- **Tests:** Test screens and components the way someone would use them. When the logic is complex, test how it works internally too, including edge cases.
 
 ## Tech Stack
 
-- [Expo](https://expo.dev) and React Native, with TypeScript
-- Jest and React Native Testing Library for tests
+| Tool                                                                                      | What It Does                                                 |
+| ----------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
+| [Expo](https://expo.dev)                                                                  | Builds and runs the app on Android and iOS.                  |
+| [Expo Router](https://docs.expo.dev/router/introduction/)                                 | Handles navigation by turning files into routes.             |
+| [Jest](https://jestjs.io)                                                                 | Runs the tests.                                              |
+| [Lucide](https://lucide.dev)                                                              | Provides the icons.                                          |
+| [React Native](https://reactnative.dev)                                                   | Provides the native components that make up each screen.     |
+| [React Native Testing Library](https://callstack.github.io/react-native-testing-library/) | Renders components in tests and simulates user interactions. |
+| [TypeScript](https://www.typescriptlang.org)                                              | Catches type errors before the app runs.                     |
 
 ### Adding Dependencies
 
