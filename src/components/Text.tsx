@@ -4,8 +4,8 @@ import {
   type TextStyle,
 } from 'react-native';
 
-import { fontFamily } from '../constants/fonts';
-import { useAppearance } from '../context/AppearanceContext';
+import { fontFamily } from '@/constants/fonts';
+import { useAppearance } from '@/context/AppearanceContext';
 
 const displayVariants = {
   body: { fontFamily: fontFamily.body, fontSize: 16, lineHeight: 22 },

@@ -1,10 +1,12 @@
-import { render, screen } from '@testing-library/react-native';
+import { act } from '@testing-library/react-native';
 import { useFonts } from 'expo-font';
+import { renderRouter, screen } from 'expo-router/testing-library';
 import { hide, preventAutoHideAsync } from 'expo-splash-screen';
+import { useSyncExternalStore } from 'react';
 import { useColorScheme } from 'react-native';
 
-import App from '../App';
-import { darkColors, lightColors } from '../src/context/AppearanceContext';
+import '@/app/_layout';
+import { darkColors, lightColors } from '@/context/AppearanceContext';
 
 jest.mock('expo-font', () => ({ useFonts: jest.fn() }));
 jest.mock('expo-splash-screen', () => ({
@@ -16,8 +18,27 @@ jest.mock('expo-splash-screen', () => ({
 const mockDeviceMode = jest.mocked(useColorScheme);
 const mockUseFonts = jest.mocked(useFonts);
 
-// This is counted here because App has been imported but not rendered yet
+// This is counted here because the layout has been imported but not rendered yet
 const callsBeforeRender = jest.mocked(preventAutoHideAsync).mock.calls.length;
+
+// Expo Router renders the app, so updates come from the hooks like on a device
+function createMockState<Value>(value: Value) {
+  const listeners = new Set<() => void>();
+
+  function subscribe(listener: () => void) {
+    listeners.add(listener);
+    return () => listeners.delete(listener);
+  }
+
+  return {
+    setValue: (updatedValue: Value) =>
+      act(() => {
+        value = updatedValue;
+        listeners.forEach((listener) => listener());
+      }),
+    useValue: () => useSyncExternalStore(subscribe, () => value),
+  };
+}
 
 beforeEach(() => {
   mockUseFonts.mockReturnValue([true, null]);
@@ -39,25 +60,25 @@ function expectScreenToUse(colors: typeof lightColors) {
 
 describe('App', () => {
   test('The screen matches the device and updates when the device changes.', async () => {
-    mockDeviceMode.mockReturnValue('light');
-    await render(<App />);
-    expectScreenToUse(lightColors);
+    const deviceMode = createMockState<'light' | 'dark'>('light');
+    mockDeviceMode.mockImplementation(deviceMode.useValue);
+    await renderRouter('./src/app');
 
-    mockDeviceMode.mockReturnValue('dark');
-    await screen.rerender(<App />);
+    expectScreenToUse(lightColors);
+    await deviceMode.setValue('dark');
     expectScreenToUse(darkColors);
   });
 
   test('The splash screen stays up until the fonts load, then the app appears.', async () => {
-    mockUseFonts.mockReturnValue([false, null]);
-    await render(<App />);
+    const fonts = createMockState<ReturnType<typeof useFonts>>([false, null]);
+    mockUseFonts.mockImplementation(fonts.useValue);
+    await renderRouter('./src/app');
 
     expect(callsBeforeRender).toBe(1);
     expect(hide).not.toHaveBeenCalled();
     expect(screen.queryByText('Hello, World!')).toBeNull();
 
-    mockUseFonts.mockReturnValue([true, null]);
-    await screen.rerender(<App />);
+    await fonts.setValue([true, null]);
 
     expect(screen.getByText('Hello, World!')).toHaveStyle({
       fontFamily: 'HankenGrotesk_400Regular',
@@ -67,7 +88,7 @@ describe('App', () => {
 
   test('The app still opens when the fonts fail to load.', async () => {
     mockUseFonts.mockReturnValue([false, new Error('The font is missing.')]);
-    await render(<App />);
+    await renderRouter('./src/app');
 
     expect(screen.getByText('Hello, World!')).toBeOnTheScreen();
     expect(hide).toHaveBeenCalledTimes(1);

@@ -1,13 +1,13 @@
 import { render, screen } from '@testing-library/react-native';
 import { useColorScheme } from 'react-native';
 
-import { fontFamily } from '../../constants/fonts';
+import { Text } from '@/components/Text';
+import { fontFamily } from '@/constants/fonts';
 import {
   AppearanceProvider,
   darkColors,
   lightColors,
-} from '../../context/AppearanceContext';
-import { Text } from '../Text';
+} from '@/context/AppearanceContext';
 
 // React Native's Jest setup already replaces useColorScheme with a mock
 const mockDeviceMode = jest.mocked(useColorScheme);
